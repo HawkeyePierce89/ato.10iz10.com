@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Across the Obelisk 1.8 — achievement run planner</title>
+<meta name="description" content="Plan Across the Obelisk 1.8 runs for map achievements and pets: tick what you still need, get the runs to play with seed, party and the route drawn on zone maps. Unofficial fan-made tool.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="sigil" aria-hidden="true"></span>
+    <div>
+      <h1 id="tTitle">Run planner</h1>
+      <div class="sub" id="tSub">Across the Obelisk 1.8 · map achievements and pets</div>
+    </div>
+  </div>
+  <nav class="topnav">
+    <button class="linklike" id="btnHelp" type="button">How to use</button>
+    <button class="linklike" id="btnShare" type="button">Share selection</button>
+    <button class="linklike" id="btnLang" type="button">Русский</button>
+  </nav>
+</header>
+
+<div class="layout">
+  <aside class="side" id="side">
+    <section class="panel checklist">
+      <div class="panel-head">
+        <h2 id="tNeed">Still needed</h2>
+        <span class="count" id="selCount"></span>
+      </div>
+      <input id="search" type="search" autocomplete="off">
+      <div class="chips" id="kindFilter" role="group">
+        <button type="button" data-k="all" class="chip on">All</button>
+        <button type="button" data-k="ach" class="chip">Achievements</button>
+        <button type="button" data-k="pet" class="chip">Pets</button>
+        <button type="button" data-k="sel" class="chip">Ticked only</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="selAll">Select all</button>
+        <button type="button" id="selNone">Clear</button>
+        <button type="button" id="selInv">Invert</button>
+      </div>
+      <ul class="entries" id="entryList"></ul>
+    </section>
+    <section class="panel heroes">
+      <details id="setBox">
+        <summary><h2 id="tSettings">Run settings</h2></summary>
+        <div class="set-grid" id="setGrid"></div>
+      </details>
+    </section>
+    <section class="panel heroes">
+      <details id="heroBox">
+        <summary><h2 id="tHeroes">Unlocked heroes</h2><span class="count" id="heroCount"></span></summary>
+        <p class="hint" id="tHeroHint"></p>
+        <div class="hero-grid" id="heroGrid"></div>
+        <div class="actions">
+          <button type="button" id="heroAuto">Derive from the checklist</button>
+        </div>
+      </details>
+    </section>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="panel help" id="helpBox" hidden></section>
+    <section class="panel plan">
+      <div class="plan-head">
+        <div class="modehead">
+          <h2 id="tModeTitle">Runs from the game rules</h2>
+          <div class="opts">
+            <label><span id="tRand">extra random seeds</span>
+              <select id="optRand"><option>0</option><option>5</option><option>15</option><option>40</option></select></label>
+            <label><span id="tBudget">search limit, s</span>
+              <select id="optBudget"><option>4</option><option>8</option><option>20</option><option>45</option></select></label>
+          </div>
+          <div class="pstatus" id="planStatus"></div>
+        </div>
+        <div class="plan-sum" id="planSum"></div>
+      </div>
+      <div id="planWarn"></div>
+      <ol class="runlist" id="runList"></ol>
+    </section>
+    <section class="panel detail" id="detail"></section>
+  </main>
+</div>
+
+<footer class="foot">
+  <p id="fDisc">Unofficial fan-made tool, not affiliated with or endorsed by Dreamsite Games or Paradox Interactive.</p>
+  <p id="fData"></p>
+</footer>
+
+<div class="modal" id="shareModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <h2 id="shareTitle">Share selection</h2>
+    <p id="tShareP"></p>
+    <label><span id="lCode">Code</span><input id="shareCode" readonly></label>
+    <label><span id="lUrl">Link</span><input id="shareUrl" readonly></label>
+    <div class="actions">
+      <button type="button" id="copyCode">Copy code</button>
+      <button type="button" id="copyUrl">Copy link</button>
+    </div>
+    <hr>
+    <label><span id="lImport">Paste a friend's code or link</span><input id="importCode" placeholder="A1…"></label>
+    <div class="actions">
+      <button type="button" id="doImport">Load</button>
+      <button type="button" id="closeShare">Close</button>
+    </div>
+    <p class="msg" id="importMsg"></p>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<pre id="selftest" hidden></pre>
+<noscript><p style="padding:20px">This planner needs JavaScript.</p></noscript>
+
+<script src="data.js"></script>
+<script src="rules.js"></script>
+<script src="engine.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
